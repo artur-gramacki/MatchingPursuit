@@ -31,6 +31,7 @@ biomedical and general time-series signals using **Matching Pursuit** (MP) and
 without joint atom selection across channels.
 
 The package provides four native R implementations:
+
 - **MP-Matrix** using `mp_core()` — Matching Pursuit with user-defined **matrix-based** dictionaries.
 - **OMP-Matrix** using `omp_core()` — Orthogonal Matching Pursuit with user-defined **matrix-based** dictionaries.
 - **MP-Gabor** using `mp_core_gabor()` — Matching Pursuit with parameterized **Gabor-based** dictionaries.
