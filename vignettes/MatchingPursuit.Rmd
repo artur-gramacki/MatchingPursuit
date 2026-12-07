@@ -109,7 +109,23 @@ Pursuit Implementation** external program (or **EMPI** for short), see
 downloads the EMPI program in a version compatible with the operating
 system used (Windows, Linux, MacOS ARM64).
 
-First, the user can check where EMPI will be downloaded from.
+The current version of MatchingPursuit uses EMPI version 1.0.4, for which 
+no precompiled macOS x86_64 binary is available. This limitation affects only 
+the optional EMPI backend. All native R implementations remain fully functional 
+on this platform.
+
+First, the user can check where EMPI will be downloaded from. The `empi_locate()` 
+function automatically detects the operating system and returns the download URL 
+and archive name for the corresponding precompiled EMPI 1.0.4 binary. Binaries 
+are available for the following platforms:
+
+- Windows (x86_64),
+- Linux (x86_64),
+- macOS (ARM64, Apple Silicon).
+
+If no compatible binary is available (e.g., on macOS x86_64), the function 
+displays an informative message and returns NULL invisibly. This limitation affects 
+only the optional EMPI backend; all four native R implementations remain available.
 
 ```{r empi_locate, include = TRUE, echo = TRUE}
 empi_locate()
@@ -123,14 +139,12 @@ function cannot be executed while generating this vignette.
 # empi_install()
 ```
 
-The user can check whether the EMPI program is installed; if not, an error
-message is displayed indicating that installation is required.
+The user can check whether the EMPI program is installed.
+If EMPI is not installed or is unavailable for the current
+platform, an appropriate message is displayed.
 
 ```{r empi_check, include = TRUE, echo = TRUE}
-tryCatch(
-  empi_check(),
-  error = function(e) message(conditionMessage(e))
-)
+empi_check()
 ```
 
 [Back to menu](#top)

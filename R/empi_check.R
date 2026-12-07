@@ -38,6 +38,10 @@ empi_check <- function() {
     return(exec_path)
   }
 
+  if (is.null(empi_locate())) {
+    return(invisible(NULL))
+  }
+
   message(
     "The EMPI tool is not installed. ",
     "Run empi_install() if you want to install it."

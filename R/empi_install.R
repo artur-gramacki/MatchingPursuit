@@ -31,6 +31,10 @@ empi_install <- function() {
 
   out <-  empi_locate()
 
+  if (is.null(out)) {
+    return(invisible(NULL))
+  }
+
   dest_dir <- file.path(tools::R_user_dir("MatchingPursuit", "cache"), "empi")
   dir.create(dest_dir, recursive = TRUE, showWarnings = FALSE)
   archive <- file.path(dest_dir, out$fname)

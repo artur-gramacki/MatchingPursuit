@@ -10,6 +10,8 @@
 #'   \item \code{url}: URL of the EMPI binary archive,
 #'   \item \code{fname}: archive file name.
 #' }
+#' Returns \code{NULL} if no compatible EMPI binary
+#' is available for the detected platform.
 #'
 #' @seealso
 #' \code{\link{empi_check}},
@@ -46,14 +48,16 @@ empi_locate <- function() {
   } else if (sys == "Darwin") {
 
     if (mach != "arm64") {
-      stop("Only Apple Silicon Macs (arm64) are supported. ", "Detected architecture: ", mach)
+      message("EMPI 1.0.4 is not available for macOS ", mach, ".")
+      return(invisible(NULL))
     }
 
     url <- "https://github.com/develancer/empi/releases/download/1.0.4/empi-1.0.4-macos-arm64.zip"
     fname <- "empi-1.0.4-macos-arm64.zip"
 
   } else {
-    stop("Unsupported operating system: ", sys)
+    message("Unsupported operating system: ", sys)
+    return(invisible(NULL))
   }
 
   list(

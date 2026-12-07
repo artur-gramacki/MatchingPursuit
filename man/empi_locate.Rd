@@ -12,6 +12,8 @@ A list containing:
   \item \code{url}: URL of the EMPI binary archive,
   \item \code{fname}: archive file name.
 }
+Returns \code{NULL} if no compatible EMPI binary
+is available for the detected platform.
 }
 \description{
 Returns \strong{Enhanced Matching Pursuit Implementation} binary locations for

@@ -1,3 +1,18 @@
+# MatchingPursuit 1.4.2
+
+* Fixed CRAN check errors on macOS x86_64 caused by the unavailability
+  of a compatible EMPI 1.0.4 binary.
+
+* Updated `empi_locate()`, `empi_install()`, and `empi_check()` to
+  gracefully handle platforms for which no compatible EMPI binary
+  is available.
+
+* Retained EMPI version 1.0.4 to ensure compatibility with the
+  previously tested decomposition workflows.
+
+* Updated the package vignette and function documentation to clarify
+  platform-specific limitations of the optional EMPI backend.
+  
 # MatchingPursuit 1.4.1
 
 * Updated the `README.md` and package vignette for improved clarity and consistency.
