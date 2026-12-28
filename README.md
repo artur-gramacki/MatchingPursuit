@@ -58,11 +58,19 @@ Support for EDF/EDF+ and WFDB files requires additional R packages:
 - `edf` — for reading EDF/EDF+ files.
 - `EGM` — for reading WFDB records.
 
-These packages are not required for the core decomposition algorithms
-and can be installed separately if needed:
+These packages are optional and are not installed by default when
+installing MatchingPursuit. They are required only for importing
+the corresponding signal file formats. All other package
+functionality, including signal preprocessing, MP and OMP
+decomposition, EMPI integration, signal reconstruction, and
+time–frequency visualization, remains available without them.
+
+Users working with EDF/EDF+ or WFDB files can install the
+corresponding packages separately:
 
 ```r
-install.packages(c("edf", "EGM"))
+install.packages("edf")  # EDF/EDF+ support
+install.packages("EGM")  # WFDB support
 ```
 
 
