@@ -1,26 +1,11 @@
-<style>
-body {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 30px;
-  padding-right: 30px;
-  box-sizing: border-box;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-</style>
-
 # MatchingPursuit: An R Framework for Sparse Time-Series Decomposition Using Matching Pursuit and Orthogonal Matching Pursuit
 
 <!-- badges: start -->
-[![CRAN status](https://www.r-pkg.org/badges/version/MatchingPursuit)](https://CRAN.R-project.org/package=MatchingPursuit)
-[![CRAN RStudio mirror downloads](http://cranlogs.r-pkg.org/badges/MatchingPursuit)](https://CRAN.R-project.org/package=MatchingPursuit)
-[![CRAN total
-downloads](https://cranlogs.r-pkg.org/badges/grand-total/MatchingPursuit)](https://cran.r-project.org/package=MatchingPursuit)
+[![CRAN version](https://img.shields.io/cran/v/MatchingPursuit?label=CRAN%20version&color=brightgreen)](https://CRAN.R-project.org/package=MatchingPursuit)
+[![GitHub version](https://img.shields.io/github/r-package/v/artur-gramacki/MatchingPursuit?label=GitHub%20version&color=blue)](https://github.com/artur-gramacki/MatchingPursuit)
+[![CRAN monthly downloads](https://cranlogs.r-pkg.org/badges/MatchingPursuit)](https://CRAN.R-project.org/package=MatchingPursuit)
+[![CRAN total downloads](https://cranlogs.r-pkg.org/badges/grand-total/MatchingPursuit)](https://CRAN.R-project.org/package=MatchingPursuit)
+
 <!-- badges: end -->
 
 ## Purpose
@@ -478,3 +463,19 @@ MatchingPursuit is distributed under the GNU General Public License version 3 (G
 
 EMPI is external third-party software distributed separately under its own license and 
 is not part of the MatchingPursuit package.
+
+<style>
+body {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 30px;
+  padding-right: 30px;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+</style>
