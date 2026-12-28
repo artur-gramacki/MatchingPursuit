@@ -45,19 +45,24 @@ If \code{resampling = TRUE}, signals are resampled according to the target frequ
 specified by \code{f.new}. Since the EDF standard allows different sampling rates per channel,
 some channels may be upsampled while others are downsampled. The function does not support
 independent resampling of individual channels.
+
+Reading EDF files requires the optional \code{edf} package.
+If it is not installed, use \code{install.packages("edf")}.
 }
 \examples{
-# Read EDF signals without resampling
-file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
-out1  <- read_edf_signals(file, resampling = FALSE)
+if (requireNamespace("edf", quietly = TRUE)) {
+  # Read EDF signals without resampling
+  file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
+  out1  <- read_edf_signals(file, resampling = FALSE)
 
-lapply(out1, class)
-out1$sampling_frequency
+  lapply(out1, class)
+  out1$sampling_frequency
 
-# Read EDF signals and resample them to 128 Hz
-out2 <- read_edf_signals(file, resampling = TRUE, sf_new = 128, verbose = TRUE)
+  # Read EDF signals and resample them to 128 Hz
+  out2 <- read_edf_signals(file, resampling = TRUE, sf_new = 128, verbose = TRUE)
 
-lapply(out2, class)
-out2$sampling_frequency
+  lapply(out2, class)
+  out2$sampling_frequency
+}
 
 }

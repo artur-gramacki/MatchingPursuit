@@ -76,35 +76,37 @@ from EDF files, together with sampling information, channel names,
 a time vector, and the source record name.
 }
 \examples{
-file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
-x <- read_edf_signals(file, resampling = FALSE)
+if (requireNamespace("edf", quietly = TRUE)) {
+  file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
+  x <- read_edf_signals(file, resampling = FALSE)
 
-print(x)
-summary(x)
+  print(x)
+  summary(x)
 
-plot(
-  x,
-  begin = 0,
-  end = 10,
-  panel_height = NULL,
-  rainbow = TRUE,
-  bg_colour = "black",
-  txt_col = "white",
-  zero_line = TRUE,
-  main = "EEG signals stored in the EEG.edf file"
-)
+  plot(
+    x,
+    begin = 0,
+    end = 10,
+    panel_height = NULL,
+    rainbow = TRUE,
+    bg_colour = "black",
+    txt_col = "white",
+    zero_line = TRUE,
+    main = "EEG signals stored in the EEG.edf file"
+  )
 
-plot(
-  x,
-  begin = 0,
-  end = 10,
-  panel_height = NULL,
-  rainbow = FALSE,
-  bg_colour = "white",
-  txt_col = "black",
-  zero_line = TRUE,
-  main = "EEG signals stored in the EEG.edf file"
-)
+  plot(
+    x,
+    begin = 0,
+    end = 10,
+    panel_height = NULL,
+    rainbow = FALSE,
+    bg_colour = "white",
+    txt_col = "black",
+    zero_line = TRUE,
+    main = "EEG signals stored in the EEG.edf file"
+  )
+}
 }
 \seealso{
 \code{\link{read_edf_signals}}

@@ -24,8 +24,14 @@ and signal duration in seconds). Additional information stored in EDF+ files
 (such as interrupted recordings or time-stamped annotations) is not used by the
 package and is therefore not read.
 }
+\details{
+Reading EDF files requires the optional \code{edf} package.
+If it is not installed, use \code{install.packages("edf")}.
+}
 \examples{
-file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
-read_edf_params(file)
+if (requireNamespace("edf", quietly = TRUE)) {
+  file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
+  read_edf_params(file)
+}
 
 }

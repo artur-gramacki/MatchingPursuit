@@ -13,7 +13,6 @@
 #'
 #' @param file Path to the WFDB record to be read.
 #'
-#' @importFrom EGM read_wfdb
 #' @importFrom tools file_path_sans_ext
 #'
 #' @return An object of class \code{wfdb}. The returned value is a list containing:
@@ -39,20 +38,31 @@
 #' multi_freq_test.dat 16x1 100.0(0)/pm 16 0 0 18204 0 RESP
 #' }
 #'
+#' @details Reading WFDB files requires the optional \code{EGM} package.
+#' If it is not installed, use \code{install.packages("EGM")}.
+#'
 #' @export
 #'
 #' @examples
-#' # ECG data comes from https://physionet.org/content/ptb-xl/1.0.3/
-#' file <- system.file("extdata", "00001_lr.hea", package = "MatchingPursuit")
+#' if (requireNamespace("EGM", quietly = TRUE)) {
+#'   # ECG data comes from https://physionet.org/content/ptb-xl/1.0.3/
+#'   file <- system.file("extdata", "00001_lr.hea", package = "MatchingPursuit")
 #'
-#' out <- read_wfdb_signals(file)
-#' head(out$signal)
-#' out$sampling_frequency
-#' out$lead_names
+#'   out <- read_wfdb_signals(file)
+#'   head(out$signal)
+#'   out$sampling_frequency
+#'   out$lead_names
 #'
-#' plot(out, begin = 0, end = 10, panel_height = 1.5)
+#'   plot(out, begin = 0, end = 10, panel_height = 1.5)
+#' }
 #'
 read_wfdb_signals <- function(file) {
+
+  if (!requireNamespace("EGM", quietly = TRUE)) {
+    stop("Package 'EGM' is required to read WFDB files. ",
+         "Please install it using install.packages('EGM').",
+         call. = FALSE)
+  }
 
   if (!file.exists(file)) stop("File does not exist: ", file)
 

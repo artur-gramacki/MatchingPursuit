@@ -44,7 +44,7 @@ external **Enhanced Matching Pursuit Implementation (EMPI)**.
 Additional features include:
 
 - An educational and reference OMP implementation using `omp_reference()`.
-- Support for CSV, EDF/EDF+, and WFDB signal formats.
+- Support for CSV and optional support for EDF/EDF+ and WFDB signal formats.
 - Signal preprocessing, including filtering (using notch, low-pass, high-pass, 
   band-pass, and band-stop filters) and resampling.
 - EEG montage construction (bipolar, referential, and average-reference).
@@ -66,6 +66,21 @@ The development version can be installed from GitHub using:
 remotes::install_github("artur-gramacki/MatchingPursuit")
 ```
 
+### Optional dependencies
+
+Support for EDF/EDF+ and WFDB files requires additional R packages:
+
+- `edf` — for reading EDF/EDF+ files.
+- `EGM` — for reading WFDB records.
+
+These packages are not required for the core decomposition algorithms
+and can be installed separately if needed:
+
+```r
+install.packages(c("edf", "EGM"))
+```
+
+
 ## Quick start
 
 ### MP-Gabor and OMP-Gabor
@@ -82,6 +97,8 @@ is generated internally.
 
 
 ```r
+library(MatchingPursuit)
+
 sig_file <- system.file("extdata", "sample1.csv", package = "MatchingPursuit")
 signal <- read_csv_signals(sig_file)
 
@@ -231,6 +248,13 @@ followed by time–frequency visualization.
  
 ### 1. Import the EEG recording
 
+Reading EDF/EDF+ files requires the optional `edf` package.
+If it is not already installed, use:
+
+```r
+install.packages("edf")
+```
+
 The annotation channel is automatically excluded during EDF import, leaving 19 EEG 
 channels for further processing.
 
@@ -335,6 +359,13 @@ separately with its corresponding label. The plotting function also allows users
 select a time interval, adjust the vertical spacing between leads, and optionally 
 display baseline reference lines.
 
+Reading WFDB records requires the optional `EGM` package.
+If it is not already installed, use:
+
+```r
+install.packages("EGM")
+```
+
 ```r
 # ECG data comes from https://physionet.org/content/ptb-xl/1.0.3/
 file <- system.file("extdata", "00001_lr.hea", package = "MatchingPursuit")
@@ -422,15 +453,17 @@ consistent reconstruction and visualization.
 The package documentation, including the vignette and reference
 manual, is available on [CRAN](https://CRAN.R-project.org/package=MatchingPursuit)
 
-
-
 ## Supported input formats
 
-The package supports single- and multichannel time-series signals in the following formats:
+The package supports single- and multichannel time-series signals
+in the following formats:
 
-- CSV (generic signals)
-- EDF/EDF+ (EEG and other physiological recordings)
-- WFDB (physiological records)
+- CSV (generic signals).
+- EDF/EDF+ (EEG and other physiological recordings; requires `edf`).
+- WFDB (physiological records; requires `EGM`).
+
+The `edf` and `EGM` packages are optional dependencies and are not
+required for the core decomposition algorithms.
 
 ## Citation
 

@@ -83,19 +83,19 @@ how the centres of atoms (represented as so-called blobs) are marked on the T-F 
    \item \code{"plot"} - draws a T-F map on the screen.
    \item \code{"file"} - saves a T-F map to the file \code{file_name} (as a \code{png} file).
    \item \code{"RData"} - saves the T-F map of size \code{size} to \code{file_name}
-   (as an R matrix); resampling is performed using the \code{imager::resize()} function.
-   \item \code{"RData2"} - saves the T-F map of size \code{size} to \code{file_name}
-   (as an R matrix); resampling is performed using the \code{raster::resample()} function.
+   (as an R matrix). Resampling is performed using area averaging for downsampling
+   and linear interpolation for upsampling, independently along each dimension.
  }}
 
 \item{path}{Path where \code{png}, \code{RData}, or \code{pdf} files will be written. If \code{NULL},
 files will be written to the cache directory.}
 
 \item{file_name}{Name of the \code{png} file (if \code{out_mode = "file"}) or name of the
-\code{RData} file (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}).}
+\code{RData} file (if \code{out_mode = "RData"}).}
 
 \item{size}{Size of the \code{png} file in pixels (if \code{out_mode = "file"}) or size of
-the T-F matrix (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}).}
+the T-F matrix (if \code{out_mode = "RData"}). A vector of two positive integers
+specifying the dimensions along the time and frequency axes, respectively.}
 
 \item{draw_ellipses}{Intended for testing only. Can be set to \code{TRUE} to display
 the effect. Works correctly only if \code{out_mode = "plot"}.}
@@ -118,7 +118,7 @@ Regardless of the output mode, the function also returns:
 
     \item{gabor_functions}{All Gabor functions.}
     \item{reconstruction}{Reconstructed signal.}
-    \item{signal}{ Original signal.}
+    \item{signal}{Original signal.}
     \item{signal_energy}{Energy of the original signal for the selected channel.}
     \item{reconstruction_energy}{Energy of the reconstructed signal for the selected channel.}
     \item{residual_energy}{Energy of the reconstruction residual.}
@@ -131,7 +131,7 @@ Regardless of the output mode, the function also returns:
     \item{number_of_secs}{Signal length in seconds.}
     \item{tf_map}{Time-frequency map.}
     \item{tf_map_resampled}{Resampled time-frequency map
-    (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}; otherwise \code{NULL}).}
+    (if \code{out_mode = "RData"}; otherwise \code{NULL}).}
     \item{channel}{Processed channel number.}
     \item{freq_divide}{Frequency division factor.}
 }
@@ -177,6 +177,12 @@ signal energy.
   \item The returned \code{tf_map} contains the summed, untransformed
     Gaussian map for the chosen \code{mode}; it is not a spectrogram.
     Saved RData matrices are additionally resized and scaled to [0, 1].
+
+  \item When reducing the resolution of a T-F map, area averaging is used
+    to preserve the mean value of the map before normalization.
+    Both integer and non-integer resampling ratios are supported.
+    When increasing the resolution, linear interpolation is used.
+    The resampling method is selected independently for each dimension.
 }
 }
 

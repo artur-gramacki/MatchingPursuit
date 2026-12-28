@@ -84,13 +84,20 @@ The functionality of the package includes:
    **Enhanced Matching Pursuit Implementation (EMPI)** backend  
 4. Support for Gabor dictionaries via XML-based atom definitions  
 5. Support for biomedical signal formats  
-    - EDF and EDF+ file support  
-    - WFDB record support  
-    - Standard EEG montages (bipolar, referential, average-reference)  
+    - EDF and EDF+ file support (requires `edf`)
+    - WFDB record support (requires `EGM`)
+    - Standard EEG montages (bipolar, referential, average-reference) 
 6. Visualization of time–frequency maps based on MP, OMP, and EMPI results  
 7. Signal pre-processing using notch, low-pass, high-pass, band-pass, and band-stop filters  
 8. Sparse decomposition using arbitrary user-defined dictionaries represented
    as numeric matrices  
+   
+**Note on optional dependencies**
+
+Support for EDF/EDF+ and WFDB files requires the optional R packages
+`edf` and `EGM`, respectively. These packages are also required to
+reproduce the EEG and ECG examples presented in this vignette but
+are not needed for the core decomposition algorithms.   
    
 ## Naming convention
 

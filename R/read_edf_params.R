@@ -16,17 +16,26 @@
 #'  \item{no_of_samples}{Number of samples in the channel.}
 #'  \item{length_sec}{Channel duration, in seconds.}
 #'
-#' @importFrom edf read.edf
+#' @details Reading EDF files requires the optional \code{edf} package.
+#' If it is not installed, use \code{install.packages("edf")}.
 #'
 #' @export
 #'
 #' @examples
-#' file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
-#' read_edf_params(file)
+#' if (requireNamespace("edf", quietly = TRUE)) {
+#'   file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
+#'   read_edf_params(file)
+#' }
 #'
 read_edf_params <- function(file) {
 
-  edf <- read.edf(filename = file, read.annotations = FALSE, header.only = FALSE)
+  if (!requireNamespace("edf", quietly = TRUE)) {
+    stop("Package 'edf' is required to read EDF files. ",
+         "Please install it using install.packages('edf').",
+         call. = FALSE)
+  }
+
+  edf <- edf::read.edf(filename = file, read.annotations = FALSE, header.only = FALSE)
   params <- data.frame()
   n_sigs <- edf[["header.global"]][["n.signals"]]
 

@@ -45,15 +45,12 @@ export(read_wfdb_signals)
 export(resample_signal)
 export(signal_to_bin)
 export(tf_map)
-importFrom(EGM,read_wfdb)
 importFrom(RSQLite,
   dbConnect,
   dbDisconnect,
   dbGetQuery,
   dbListTables
 )
-importFrom(digest,digest)
-importFrom(edf,read.edf)
 importFrom(grDevices,
   dev.off,
   graphics.off,
@@ -77,10 +74,6 @@ importFrom(graphics,
   segments,
   text,
   title
-)
-importFrom(imager,
-  as.cimg,
-  resize
 )
 importFrom(signal,
   butter,

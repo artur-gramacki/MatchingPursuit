@@ -32,6 +32,9 @@ A WFDB record typically consists of two main files:
 \code{.dat} - binary signal samples (waveform values), and \code{.hea} - a header
 file describing how to interpret the data. In some cases, additional annotation
 files such as \code{.atr} may be present, containing beat labels or rhythm annotations.
+
+Reading WFDB files requires the optional \code{EGM} package.
+If it is not installed, use \code{install.packages("EGM")}.
 }
 \note{
 The function \code{EGM::read_wfdb()} from version 0.2.0 of the
@@ -48,14 +51,16 @@ multi_freq_test.dat 16x1 100.0(0)/pm 16 0 0 18204 0 RESP
 }
 }
 \examples{
-# ECG data comes from https://physionet.org/content/ptb-xl/1.0.3/
-file <- system.file("extdata", "00001_lr.hea", package = "MatchingPursuit")
+if (requireNamespace("EGM", quietly = TRUE)) {
+  # ECG data comes from https://physionet.org/content/ptb-xl/1.0.3/
+  file <- system.file("extdata", "00001_lr.hea", package = "MatchingPursuit")
 
-out <- read_wfdb_signals(file)
-head(out$signal)
-out$sampling_frequency
-out$lead_names
+  out <- read_wfdb_signals(file)
+  head(out$signal)
+  out$sampling_frequency
+  out$lead_names
 
-plot(out, begin = 0, end = 10, panel_height = 1.5)
+  plot(out, begin = 0, end = 10, panel_height = 1.5)
+}
 
 }

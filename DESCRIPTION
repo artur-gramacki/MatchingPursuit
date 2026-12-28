@@ -1,7 +1,7 @@
 Package: MatchingPursuit
 Type: Package
 Title: Sparse Time Series Decomposition Using Matching Pursuit and Orthogonal Matching Pursuit
-Version: 1.4.2
+Version: 1.4.3
 Authors@R: c(
   person(
     "Artur", "Gramacki", 
@@ -26,9 +26,22 @@ SystemRequirements: external tool (installed via empi_install()
         Pursuit algorithm (Enhanced Matching Pursuit Implementation;
         EMPI) by Piotr T. Różański, available at
         https://github.com/develancer/empi.
-Imports: edf, signal, RSQLite, imager, raster, graphics,
-        grDevices, utils, digest, EGM, xml2,  Matrix
-Suggests: knitr, rmarkdown, latex2exp, remotes
+Imports:
+    graphics,
+    grDevices,
+    Matrix,
+    RSQLite,
+    signal,
+    tools,
+    utils,
+    xml2
+Suggests:
+    edf,
+    EGM,
+    knitr,
+    latex2exp,
+    remotes,
+    rmarkdown
 VignetteBuilder: knitr
 Depends: R (>= 4.0.0)
 License: GPL-3

@@ -1,7 +1,7 @@
-#' @keywords internal
+#' Verifies the MD5 checksum of a downloaded EMPI archive
 #'
-#' @importFrom digest digest
-#'
+#' @param dest Path to the downloaded archive.
+#' @return Invisibly returns \code{TRUE} if checksum verification succeeds.
 #' @noRd
 #'
 check_checksum <- function (dest) {
@@ -18,7 +18,7 @@ check_checksum <- function (dest) {
     stop("Unknown file name: cannot verify checksum.")
   }
 
-  hash <- digest::digest(file = dest, algo = "md5")
+  hash <- unname(tools::md5sum(dest))
 
   if (hash != checksums[[fname]]) {
     stop("Checksum verification failed. The downloaded file may be corrupted or incomplete.")

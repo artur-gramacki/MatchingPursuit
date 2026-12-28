@@ -1,3 +1,40 @@
+# MatchingPursuit 1.4.3
+
+## Improvements
+
+* Replaced the external resampling methods in `tf_map()` with a native R
+  implementation using area averaging for downsampling and linear
+  interpolation for upsampling.
+  
+* Improved the performance of time-frequency map resampling, particularly
+  when reducing matrix dimensions by integer factors.
+  
+* Added support for resampling time-frequency maps to matrices with
+  single-row or single-column dimensions.
+  
+* Replaced `digest::digest()` with `tools::md5sum()` for MD5 checksum
+  verification of downloaded EMPI archives.
+
+## Changes
+
+* Removed the `"RData2"` output mode from `tf_map()`. Use `"RData"` instead.
+  Resampling results may differ from those obtained using the former
+  raster-based method.
+  
+* Removed dependencies on the `digest`, `imager`, and `raster` packages,
+  reducing the number of external package dependencies.
+  
+* Updated the documentation of `tf_map()` to reflect the new resampling
+  implementation.
+  
+* Moved the `edf` and `EGM` packages from Imports to Suggests,
+  making EDF and WFDB file support optional and reducing the
+  number of mandatory package dependencies.
+  
+* Added package availability checks to `read_edf_signals()` and
+  `read_wfdb_signals()` and updated the corresponding documentation
+  and examples.
+  
 # MatchingPursuit 1.4.2
 
 * Fixed CRAN check errors on macOS x86_64 caused by the unavailability

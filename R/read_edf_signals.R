@@ -21,7 +21,6 @@
 #' some channels may be upsampled while others are downsampled. The function does not support
 #' independent resampling of individual channels.
 #'
-#' @importFrom edf read.edf
 #' @importFrom utils flush.console
 #'
 #' @return An object of class \code{edf}, which is a list with fields:
@@ -32,24 +31,34 @@
 #' \item{signal_names}{Names of the signal channels.}
 #' \item{record_name}{Name of the EDF file.}
 #'
+#' @details Reading EDF files requires the optional \code{edf} package.
+#' If it is not installed, use \code{install.packages("edf")}.
+#'
 #' @export
 #'
 #' @examples
-#' # Read EDF signals without resampling
-#' file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
-#' out1  <- read_edf_signals(file, resampling = FALSE)
+#' if (requireNamespace("edf", quietly = TRUE)) {
+#'   # Read EDF signals without resampling
+#'   file <- system.file("extdata", "EEG.edf", package = "MatchingPursuit")
+#'   out1  <- read_edf_signals(file, resampling = FALSE)
 #'
-#' lapply(out1, class)
-#' out1$sampling_frequency
+#'   lapply(out1, class)
+#'   out1$sampling_frequency
 #'
-#' # Read EDF signals and resample them to 128 Hz
-#' out2 <- read_edf_signals(file, resampling = TRUE, sf_new = 128, verbose = TRUE)
+#'   # Read EDF signals and resample them to 128 Hz
+#'   out2 <- read_edf_signals(file, resampling = TRUE, sf_new = 128, verbose = TRUE)
 #'
-#' lapply(out2, class)
-#' out2$sampling_frequency
+#'   lapply(out2, class)
+#'   out2$sampling_frequency
+#' }
 #'
-
 read_edf_signals <- function(file, resampling = FALSE, sf_new = NULL, from = NULL, to = NULL, verbose = FALSE) {
+
+  if (!requireNamespace("edf", quietly = TRUE)) {
+    stop("Package 'edf' is required to read EDF files. ",
+         "Please install it using install.packages('edf').",
+         call. = FALSE)
+  }
 
   if(resampling && !is.numeric(sf_new)) {
     stop("`sf_new` variable must be a numeric value.")

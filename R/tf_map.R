@@ -11,7 +11,6 @@
 #' @importFrom graphics rasterImage par points text axis mtext layout plot.new plot.window box abline title
 #' @importFrom grDevices hcl.colors graphics.off pdf dev.off png
 #' @importFrom utils tail
-#' @importFrom imager as.cimg resize
 #'
 #' @param x An object of class \code{mp} or a path to a SQLite file created by \code{empi_execute()}.
 #'
@@ -66,19 +65,19 @@
 #'      \item \code{"plot"} - draws a T-F map on the screen.
 #'      \item \code{"file"} - saves a T-F map to the file \code{file_name} (as a \code{png} file).
 #'      \item \code{"RData"} - saves the T-F map of size \code{size} to \code{file_name}
-#'      (as an R matrix); resampling is performed using the \code{imager::resize()} function.
-#'      \item \code{"RData2"} - saves the T-F map of size \code{size} to \code{file_name}
-#'      (as an R matrix); resampling is performed using the \code{raster::resample()} function.
+#'      (as an R matrix). Resampling is performed using area averaging for downsampling
+#'      and linear interpolation for upsampling, independently along each dimension.
 #'    }
 #'
 #' @param path Path where \code{png}, \code{RData}, or \code{pdf} files will be written. If \code{NULL},
 #' files will be written to the cache directory.
 #'
 #' @param file_name Name of the \code{png} file (if \code{out_mode = "file"}) or name of the
-#' \code{RData} file (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}).
+#' \code{RData} file (if \code{out_mode = "RData"}).
 #'
 #' @param size Size of the \code{png} file in pixels (if \code{out_mode = "file"}) or size of
-#' the T-F matrix (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}).
+#' the T-F matrix (if \code{out_mode = "RData"}). A vector of two positive integers
+#' specifying the dimensions along the time and frequency axes, respectively.
 #'
 #' @param draw_ellipses Intended for testing only. Can be set to \code{TRUE} to display
 #' the effect. Works correctly only if \code{out_mode = "plot"}.
@@ -121,6 +120,12 @@
 #'   \item The returned \code{tf_map} contains the summed, untransformed
 #'     Gaussian map for the chosen \code{mode}; it is not a spectrogram.
 #'     Saved RData matrices are additionally resized and scaled to [0, 1].
+#'
+#'   \item When reducing the resolution of a T-F map, area averaging is used
+#'     to preserve the mean value of the map before normalization.
+#'     Both integer and non-integer resampling ratios are supported.
+#'     When increasing the resolution, linear interpolation is used.
+#'     The resampling method is selected independently for each dimension.
 #' }
 #'
 #' @return Depending on the \code{out_mode} parameter, the function:
@@ -133,7 +138,7 @@
 #'
 #'     \item{gabor_functions}{All Gabor functions.}
 #'     \item{reconstruction}{Reconstructed signal.}
-#'     \item{signal}{ Original signal.}
+#'     \item{signal}{Original signal.}
 #'     \item{signal_energy}{Energy of the original signal for the selected channel.}
 #'     \item{reconstruction_energy}{Energy of the reconstructed signal for the selected channel.}
 #'     \item{residual_energy}{Energy of the reconstruction residual.}
@@ -146,7 +151,7 @@
 #'     \item{number_of_secs}{Signal length in seconds.}
 #'     \item{tf_map}{Time-frequency map.}
 #'     \item{tf_map_resampled}{Resampled time-frequency map
-#'     (if \code{out_mode = "RData"} or \code{out_mode = "RData2"}; otherwise \code{NULL}).}
+#'     (if \code{out_mode = "RData"}; otherwise \code{NULL}).}
 #'     \item{channel}{Processed channel number.}
 #'     \item{freq_divide}{Frequency division factor.}
 #'
@@ -284,12 +289,12 @@ tf_map <- function(
     }
   }
 
-  if (out_mode != "plot" && out_mode != "file" && out_mode != "RData" && out_mode != "RData2")
+  if (out_mode != "plot" && out_mode != "file" && out_mode != "RData")
     stop("Incorrect value for 'out_mode' parameter.'")
 
   if (is.null(file_name)) {
     if  (out_mode == "file") fn <- "TFmap.png"
-    if  (out_mode == "RData" || out_mode == "RData2") fn <- "TFmap.RData"
+    if  (out_mode == "RData") fn <- "TFmap.RData"
   } else {
     fn <- file_name
   }
@@ -329,7 +334,7 @@ tf_map <- function(
     }
   }
 
-  if (out_mode != "RData" && out_mode != "RData2")
+  if (out_mode != "RData")
     tf_map_resampled <- NULL
 
   if (palette == 'my custom palette') {
@@ -635,9 +640,7 @@ tf_map <- function(
   }
 
   if (out_mode == "RData") {
-    im <- as.cimg(tf_map)
-    im_resampled <- imager::resize(im, size_x = size[1], size_y = size[2], interpolation_type = 3)
-    tf_map_resampled <- as.matrix(im_resampled)
+    tf_map_resampled <- resize_matrix(tf_map, size)
 
     # Rescaling to the range 0-1.
     # Protect against a situation where a zero appears in the denominator.
@@ -649,26 +652,6 @@ tf_map <- function(
     save(tf_map_resampled, file = file_name)
     message("RData file saved in '", file_name, "'")
   }
-
-  if (out_mode == "RData2") {
-    zz  <- tf_map
-    rr <- raster::raster(nrow = ncol(zz), ncol = nrow(zz)) # # this is how it should be: nrow = ncol(zz), ncol = nrow(zz)
-    rr[] <- t(zz)
-    tt <- raster::raster(ncol = size[1], nrow = size[2])
-    tt <- raster::resample(rr, tt)
-    tf_map_resampled <- matrix(tt@data@values, size[1], size[2])
-
-    # Rescaling to the range 0-1.
-    # Protect against a situation where a zero appears in the denominator.
-    if (max(tf_map_resampled) - min(tf_map_resampled) == 0) {
-      tf_map_resampled <- matrix(0, size[1], size[2])
-    } else {
-      tf_map_resampled <- (tf_map_resampled - min(tf_map_resampled)) / (max(tf_map_resampled) - min(tf_map_resampled))
-    }
-
-    save(tf_map_resampled, file = file_name)
-    message("RData file saved in '", file_name, "'")
-  } # if (out_mode == "RData2")
 
   # Restore
   par(old_par)
