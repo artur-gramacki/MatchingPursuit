@@ -205,7 +205,7 @@ sample1_empi_out <- mp_omp_execute(
   mode = "omp",
   signal = signal,
   dictionary = xml_file,
-  n_nonzero_coefs = 16,
+  n_nonzero_coefs = 10,
   verbose = TRUE
 )
 

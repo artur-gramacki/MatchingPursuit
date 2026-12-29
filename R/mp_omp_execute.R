@@ -117,7 +117,7 @@
 #' fit_mp <- mp_omp_execute(
 #'   mode = "mp",
 #'   signal = signal,
-#'   n_nonzero_coefs = 10,
+#'   n_nonzero_coefs = 5,
 #'   verbose = TRUE
 #' )
 #'
@@ -129,7 +129,7 @@
 #' fit_omp <- mp_omp_execute(
 #'   mode = "omp",
 #'   signal = signal,
-#'   n_nonzero_coefs = 10,
+#'   n_nonzero_coefs = 5,
 #'   verbose = TRUE
 #' )
 #'
@@ -154,7 +154,7 @@
 #'   mode = "mp",
 #'   signal = signal,
 #'   full_atoms_in_signal = TRUE,
-#'   n_nonzero_coefs = 10,
+#'   n_nonzero_coefs = 5,
 #'   verbose = TRUE
 #' )
 #'
@@ -173,7 +173,7 @@
 #'   mode = "mp",
 #'   signal = signal,
 #'   dictionary = xml_file,
-#'   n_nonzero_coefs = 10,
+#'   n_nonzero_coefs = 5,
 #'   verbose = TRUE
 #' )
 #'

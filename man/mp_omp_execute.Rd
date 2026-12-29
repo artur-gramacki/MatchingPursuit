@@ -128,7 +128,7 @@ signal <- read_csv_signals(
 fit_mp <- mp_omp_execute(
   mode = "mp",
   signal = signal,
-  n_nonzero_coefs = 10,
+  n_nonzero_coefs = 5,
   verbose = TRUE
 )
 
@@ -140,7 +140,7 @@ plot(fit_mp, channel = 3)
 fit_omp <- mp_omp_execute(
   mode = "omp",
   signal = signal,
-  n_nonzero_coefs = 10,
+  n_nonzero_coefs = 5,
   verbose = TRUE
 )
 
@@ -165,7 +165,7 @@ fit_mp_full <- mp_omp_execute(
   mode = "mp",
   signal = signal,
   full_atoms_in_signal = TRUE,
-  n_nonzero_coefs = 10,
+  n_nonzero_coefs = 5,
   verbose = TRUE
 )
 
@@ -184,7 +184,7 @@ fit_mp_xml <- mp_omp_execute(
   mode = "mp",
   signal = signal,
   dictionary = xml_file,
-  n_nonzero_coefs = 10,
+  n_nonzero_coefs = 5,
   verbose = TRUE
 )
 
