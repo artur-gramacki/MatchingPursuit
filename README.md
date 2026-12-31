@@ -230,6 +230,31 @@ In this example, the selected atoms explain 98.96% of the signal energy.
   <img src="man/figures/empi.png" width="700">
 </p>
 
+The same decomposition can also be visualized directly using the low-level
+`tf_map()` function, which provides greater control over the appearance of the
+time–frequency map. The resulting visualization differs from the previous one,
+although both are based on the same set of atoms.
+
+```r
+tf_map(
+  x = out_empi,
+  channel = 1,
+  freq_divide = 4,
+  mode = "energy",
+  display_scale = "db",
+  db_range = 40,
+  shortening_factor_x = 4,
+  shortening_factor_y = 4,  
+  palette = "Inferno",
+  color = "blue",
+  reverse_palette = FALSE,
+  atom_centers = "numbers"
+)
+```
+
+<p align="center">
+  <img src="man/figures/empi_2.png" width="700">
+</p>
  
 ## Multichannel EEG analysis
  
